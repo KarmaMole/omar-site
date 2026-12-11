@@ -466,3 +466,24 @@ html[data-theme="sand"] .of-top { background: linear-gradient(180deg, var(--sand
 .of-now .live { width: 6px; height: 6px; margin-right: 8px; }
 .of-now .u { color: rgba(231, 226, 214, .5); }
 @media (max-width: 760px) { .of-now { top: 96px; } }
+
+/* the tuner: full-screen static that carries a channel change across the navigation */
+.of-tuner { position: fixed; inset: 0; z-index: 100; background: #0e0c0b; pointer-events: none; }
+.of-tuner canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: .85; }
+.of-tuner .m { position: absolute; left: var(--px); bottom: clamp(20px, 3.6vh, 32px); color: var(--sand); letter-spacing: .2em; opacity: .7; }
+.of-tuner .m::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 12px var(--accent); }
+.of-tuner.in { animation: of-tune-in .24s ease-out both; }
+@keyframes of-tune-in { from { opacity: 0; transform: scaleY(.02); filter: brightness(3); } 60% { opacity: 1; transform: scaleY(1.04); } to { opacity: 1; transform: none; filter: none; } }
+.of-tuner.out { animation: of-tune-out .85s cubic-bezier(.7, 0, .3, 1) both; }
+@keyframes of-tune-out {
+  0% { opacity: 1; clip-path: inset(0 0 0 0); }
+  18% { opacity: .9; clip-path: inset(0 0 0 0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; clip-path: inset(0 0 100% 0); }
+}
+/* arriving tuned: the names lock in with a short horizontal shiver, the panel after them */
+html[data-tuned] .of-signal .names button { animation: of-lock .7s steps(7) both; }
+html[data-tuned] .of-signal .names button:nth-child(2) { animation-delay: .06s; }
+html[data-tuned] .of-signal .names button:nth-child(3) { animation-delay: .12s; }
+@keyframes of-lock { 0% { transform: translateX(-14px); opacity: .3; } 30% { transform: translateX(9px); opacity: .9; } 55% { transform: translateX(-4px); opacity: .6; } 80% { transform: translateX(2px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+html[data-tuned] .of-signal .panel { animation: of-tune .5s .25s ease both; }

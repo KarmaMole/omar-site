@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Piece } from "@/lib/oneframe";
+import { tuneTo } from "./tuner";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -43,12 +44,10 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
     return () => clearTimeout(t);
   }, [i, held, manual, go]);
 
-  /* picking the Transmissions channel: a beat of static, then straight to the page */
+  /* picking the Transmissions channel: the tuner's static takes the screen and clears onto the page itself */
   const tune = () => {
     setManual(true);
-    go(work);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) router.push("/transmissions");
-    else setTimeout(() => router.push("/transmissions"), 750);
+    tuneTo("/transmissions");
   };
 
   useEffect(() => {
@@ -118,7 +117,7 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
         {channels.length ? (
           <>
             <span className="sep" aria-hidden="true" />
-            <button type="button" className="tx" data-k={work} aria-current={tuned ? "true" : undefined} onClick={tune}><i className="live" aria-hidden="true" />Transmissions</button>
+            <button type="button" className="tx" data-k={work} aria-current={tuned ? "true" : undefined} onClick={tune} onMouseEnter={() => router.prefetch("/transmissions")} onFocus={() => router.prefetch("/transmissions")}><i className="live" aria-hidden="true" />Transmissions</button>
           </>
         ) : null}
       </div>
