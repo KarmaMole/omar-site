@@ -152,6 +152,7 @@ html[data-theme="sand"] .m.hot { color: var(--accent-ink); }
 /* ------------------------------------------------------------ archive: the light table */
 .of-table { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--sand); color: var(--stone); }
 .of-table .surface { position: absolute; inset: 0; overflow: auto; cursor: grab; scrollbar-width: none; overscroll-behavior: contain; }
+html[data-theme="sand"] .of-top { background: linear-gradient(180deg, var(--sand) 70%, rgba(231, 226, 214, 0)); }
 .of-table .surface::-webkit-scrollbar { display: none; }
 .of-table .surface.drag { cursor: grabbing; }
 .of-table .surface.drag a { pointer-events: none; }
