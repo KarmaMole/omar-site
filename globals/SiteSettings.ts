@@ -22,12 +22,14 @@ export const SiteSettings: GlobalConfig = {
     {
       name: "heroHeadline",
       type: "text",
-      label: "Hero Headline",
+      label: "Now line",
+      admin: { description: "One public-safe thing Omar is doing now, shown on the homepage. Kept current by AXON (Monday check); written by the omar-site agent." },
     },
     {
       name: "heroTagline",
       type: "text",
-      label: "Hero Tagline",
+      label: "Now line updated",
+      admin: { description: "Date the Now line was last set, as YYYY-MM-DD. Shown under the line." },
     },
     {
       name: "heroBackground",

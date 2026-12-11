@@ -64,6 +64,11 @@ export default async function HomePage() {
   const fill = newest.filter((w) => !used.has(String(w.id))).slice(0, room);
   const pieces = [...[...chosen, ...fill].map((w) => pieceOf(w, "work")), ...studio.map((p) => pieceOf(p, "studio"))].filter((p) => p.img);
 
+  /* the Now line (AXON keeps it current; stored in the old hero fields): one line plus the day it was set */
+  const nowLine = (settings.heroHeadline ?? "").trim();
+  const nowDay = /^\d{4}-\d{2}-\d{2}$/.test(settings.heroTagline ?? "") ? new Date(`${settings.heroTagline}T12:00:00Z`) : null;
+  const now = nowLine && nowDay ? { line: nowLine, date: nowDay.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) } : null;
+
   const photo = typeof settings.aboutPhoto === "object" && settings.aboutPhoto ? settings.aboutPhoto : null;
   const personJsonLd = personNode((settings.socialLinks ?? []).map((s: { url: string }) => s.url), photo);
   const websiteJsonLd = {
@@ -81,6 +86,12 @@ export default async function HomePage() {
       <JsonLd data={personJsonLd} />
       <JsonLd data={websiteJsonLd} />
       <h1 className="sr">Omar Kamel, AI creative and production lead</h1>
+      {now ? (
+        <p className="of-now">
+          <span><b><i className="live" aria-hidden="true" />Now</b> {now.line}</span>
+          {now.date ? <span className="u">Updated {now.date}</span> : null}
+        </p>
+      ) : null}
       <HomeFrame pieces={pieces} channels={CHANNELS.map((c) => c.name)} />
     </>
   );

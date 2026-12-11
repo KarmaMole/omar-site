@@ -439,3 +439,30 @@ html[data-theme="sand"] .of-top { background: linear-gradient(180deg, var(--sand
   .of-logos .lg:nth-child(3n) { border-right: 0; }
   .of-logos .lg { padding: 0 12px; }
 }
+
+/* the end line, the About numbers and the homepage Now line (approved 2026-12-11) */
+.of-end { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px var(--px) 26px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.of-end .so { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.of-end .so a { color: var(--soft); }
+.of-end .so a:hover, .of-end .talk { color: var(--link-accent); }
+.of-end .talk:hover { color: var(--text); }
+@media (max-width: 760px) { .of-end { flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: calc(26px + env(safe-area-inset-bottom)); } .of-end .so { gap: 10px 18px; } }
+.of-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 var(--px); }
+.of-nums div { padding: 34px 0 30px 28px; border-right: 1px solid var(--line); }
+.of-nums div:first-child { padding-left: 0; }
+.of-nums div:last-child { border-right: 0; }
+.of-nums b { display: block; font: 600 clamp(52px, 6.4vw, 96px)/1 var(--display); letter-spacing: -.035em; }
+.of-nums b em { font-style: normal; color: var(--accent); }
+.of-nums span { display: block; margin-top: 12px; font-size: 14px; color: var(--soft); }
+@media (max-width: 760px) {
+  .of-nums { grid-template-columns: 1fr 1fr; }
+  .of-nums div { padding: 24px 0 22px 18px; }
+  .of-nums div:nth-child(odd) { padding-left: 0; }
+  .of-nums div:nth-child(2) { border-right: 0; }
+  .of-nums div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+.of-now { position: absolute; z-index: 41; left: var(--px); top: clamp(104px, 14vh, 122px); max-width: min(560px, calc(100vw - 2 * var(--px))); display: flex; flex-direction: column; gap: 6px; font: 400 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(231, 226, 214, .85); text-shadow: 0 1px 10px rgba(28, 25, 23, .6); pointer-events: none; }
+.of-now b { font-weight: 400; color: var(--accent); margin-right: 6px; }
+.of-now .live { width: 6px; height: 6px; margin-right: 8px; }
+.of-now .u { color: rgba(231, 226, 214, .5); }
+@media (max-width: 760px) { .of-now { top: 96px; } }

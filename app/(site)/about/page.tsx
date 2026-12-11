@@ -78,6 +78,13 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section className="of-nums" aria-label="In numbers">
+        <div><b>20<em>+</em></b><span>years making things, across three countries</span></div>
+        <div><b>2M<em>+</em></b><span>views on 6DOF Reviews</span></div>
+        <div><b>1M<em>+</em></b><span>reads on Medium</span></div>
+        <div><b>5</b><span>albums released</span></div>
+      </section>
+
       <div className="of-longer" id="longer">
         {paras.length > 0 ? (
           <section aria-labelledby="bio-h">

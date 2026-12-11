@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Chrome from "@/components/oneframe/chrome";
+import EndLine from "@/components/oneframe/end-line";
 import { SITE_URL } from "@/lib/constants";
 import "../globals.css";
 import "./oneframe.css";
@@ -68,6 +69,7 @@ export default function SiteLayout({
         <a href="#main-content" className="skip">Skip to content</a>
         <Chrome />
         <main id="main-content">{children}</main>
+        <EndLine />
         <Analytics />
       </body>
     </html>
