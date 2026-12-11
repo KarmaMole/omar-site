@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
+export const metadata: Metadata = { title: "Not Found", robots: { index: false, follow: true } };
 
 /**
  * Catch-all so unknown URLs render the branded (site)/not-found.tsx instead of

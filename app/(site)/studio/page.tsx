@@ -3,6 +3,7 @@ export const revalidate = 300;
 import type { Metadata } from "next";
 import { FEED, OG_BASE, TWITTER_BASE } from "@/lib/meta-base";
 import JsonLd from "@/components/json-ld";
+import { crumbs } from "@/lib/person";
 import LightTable from "@/components/oneframe/light-table";
 import { getDeckProjects, getDeckWork } from "@/lib/payload/queries";
 import { pieceOf } from "@/lib/oneframe";
@@ -41,6 +42,7 @@ export default async function StudioPage() {
   return (
     <>
       <JsonLd data={collectionJsonLd} />
+      <JsonLd data={crumbs("Studio", "/studio")} />
       <h1 className="sr">The studio: personal work by Omar Kamel</h1>
       <LightTable pieces={pieces} initial="studio" />
     </>

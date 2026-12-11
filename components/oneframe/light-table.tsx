@@ -158,7 +158,7 @@ export default function LightTable({ pieces, initial = "all" }: { pieces: Piece[
               <Link key={p.key} href={p.href} prefetch={false} className={`pc${p.big ? " big" : ""}`} style={{ left: p.x, top: p.y, width: p.w }} draggable={false}>
                 <span className="im">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.big ? p.img : p.thumb} alt="" width={p.w} height={Math.round(p.w / p.ratio)} loading={p.y < 900 ? "eager" : "lazy"} draggable={false} />
+                  <img src={p.big ? p.img : p.thumb} srcSet={p.big ? undefined : p.thumbs || undefined} sizes={p.big ? undefined : `${Math.round(p.w)}px`} alt="" width={p.w} height={Math.round(p.w / p.ratio)} loading={p.y < 900 ? "eager" : "lazy"} draggable={false} />
                 </span>
                 {p.big ? (
                   <span className="t">{p.title}<i>{p.meta}</i></span>

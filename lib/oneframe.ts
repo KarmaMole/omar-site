@@ -3,7 +3,7 @@
  * (safe to pass to client components). Pure functions; no I/O.
  */
 import type { ProjectDoc, WorkDoc } from "@/lib/payload/types";
-import { clientLabel, coverOf, displayTitle, ratioOf, srcOf, srcSetOf, yearOf } from "@/lib/deck";
+import { clientLabel, coverOf, displayTitle, ratioOf, srcOf, srcSetOf, yearOf, thumbSetOf } from "@/lib/deck";
 
 export type Shelf = "film" | "ai" | "design" | "studio";
 
@@ -43,6 +43,7 @@ export type Piece = {
   alt: string;
   ratio: number;
   shelves: Shelf[];
+  thumbs: string;
 };
 
 export function pieceOf(doc: WorkDoc | ProjectDoc, kind: "work" | "studio"): Piece {
@@ -62,6 +63,7 @@ export function pieceOf(doc: WorkDoc | ProjectDoc, kind: "work" | "studio"): Pie
     year,
     img: srcOf(cover, "hero"),
     thumb: srcOf(cover, "card"),
+    thumbs: thumbSetOf(cover),
     set: srcSetOf(cover),
     alt: cover?.alt || doc.title,
     ratio: ratioOf(cover),

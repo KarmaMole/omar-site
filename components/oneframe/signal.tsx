@@ -13,20 +13,22 @@ export default function Signal({ channels, start = 1 }: { channels: Channel[]; s
   const [on, setOn] = useState(start);
   const line = useRef<SVGPolylineElement>(null);
   const kick = useRef(1);
+  const [swapped, setSwapped] = useState(false);
   const n = channels.length;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") setOn((k) => (k + 1) % n);
-      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") setOn((k) => (k - 1 + n) % n);
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { setSwapped(true); setOn((k) => (k + 1) % n); }
+      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { setSwapped(true); setOn((k) => (k - 1 + n) % n); }
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, [n]);
 
   useEffect(() => { kick.current = 1; }, [on]);
+  const pick = (k: number) => { if (k !== on) setSwapped(true); setOn(k); };
 
   /* the signal line: a slow carrier wave with a burst in the middle; it spikes when the channel changes */
   useEffect(() => {
@@ -53,13 +55,16 @@ export default function Signal({ channels, start = 1 }: { channels: Channel[]; s
       raf = requestAnimationFrame(loop);
     };
     if (still) { kick.current = 0; draw(); return; }
+    let seen = true;
     const vis = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden) raf = requestAnimationFrame(loop);
+      if (!document.hidden && seen) raf = requestAnimationFrame(loop);
     };
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; vis(); });
+    io.observe(el.ownerSVGElement ?? el);
     vis();
     document.addEventListener("visibilitychange", vis);
-    return () => { cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", vis); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener("visibilitychange", vis); };
   }, []);
 
   const c = channels[on];
@@ -75,16 +80,16 @@ export default function Signal({ channels, start = 1 }: { channels: Channel[]; s
             id={`ch-${ch.key}`}
             aria-selected={k === on}
             aria-controls="ch-panel"
-            onMouseEnter={() => setOn(k)}
-            onFocus={() => setOn(k)}
-            onClick={() => setOn(k)}
+            onMouseEnter={() => pick(k)}
+            onFocus={() => pick(k)}
+            onClick={() => pick(k)}
           >
             <small>{pad(k + 1)}</small>
             <span>{ch.name}</span>
           </button>
         ))}
       </div>
-      <aside className="panel" id="ch-panel" role="tabpanel" aria-labelledby={`ch-${c.key}`} aria-live="polite" key={c.key}>
+      <aside className={`panel${swapped ? " swap" : ""}`} id="ch-panel" role="tabpanel" aria-labelledby={`ch-${c.key}`} aria-live="polite" key={c.key}>
         <p className="m dim">{c.kind} · {c.domain}</p>
         <h2>{c.head}</h2>
         <p className="tx">{c.text}</p>

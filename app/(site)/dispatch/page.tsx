@@ -3,6 +3,7 @@ export const revalidate = 300;
 import type { Metadata } from "next";
 import { FEED, OG_BASE, TWITTER_BASE } from "@/lib/meta-base";
 import JsonLd from "@/components/json-ld";
+import { crumbs } from "@/lib/person";
 import WritingList from "@/components/oneframe/writing-list";
 import { dispatchHref } from "@/lib/dispatch-link";
 import { sourceSerif } from "@/lib/fonts";
@@ -67,6 +68,7 @@ export default async function DispatchPage() {
   return (
     <section className="of-writing" aria-labelledby="w-h">
       <JsonLd data={collectionJsonLd} />
+      <JsonLd data={crumbs("Writing", "/dispatch")} />
       <h1 id="w-h" className="sr">Writing: notes on AI production</h1>
       <WritingList posts={list} serif={sourceSerif.className} />
       <div className="foot">

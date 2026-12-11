@@ -37,6 +37,13 @@ export function ratioOf(m: MediaUpload | null, fallback = 16 / 9): number {
 }
 
 /** Best URL for a size class: hero (1920) for the stage, card (800) for thumbnails. */
+/** srcset for archive thumbnails: the 400 and 800 copies, so the browser picks by displayed width. */
+export function thumbSetOf(m: MediaUpload | null): string {
+  const a = m?.sizes?.thumbnail;
+  const b = m?.sizes?.card;
+  return [a?.url && a.width ? `${a.url} ${a.width}w` : "", b?.url && b.width ? `${b.url} ${b.width}w` : ""].filter(Boolean).join(", ");
+}
+
 export function srcOf(m: MediaUpload | null, size: "hero" | "card" = "hero"): string {
   if (!m) return "";
   return (size === "card" ? m.sizes?.card?.url : m.sizes?.hero?.url) ?? m.url;

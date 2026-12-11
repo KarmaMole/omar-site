@@ -93,7 +93,7 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
       </div>
       <div className="scrim" />
       {tuned ? (
-        <div className="cap" aria-live="polite">
+        <div className="cap" aria-live={manual ? "polite" : "off"} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
           <span className="m hot"><i className="live" aria-hidden="true" />{pad(i + 1)} / {pad(n)} · On air</span>
           <h2><Link href="/transmissions" prefetch={false}>Transmissions</Link></h2>
           <p>
@@ -101,7 +101,7 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
           </p>
         </div>
       ) : (
-        <div className="cap" aria-live="polite">
+        <div className="cap" aria-live={manual ? "polite" : "off"} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
           <span className="m hot">{pad(i + 1)} / {pad(n)}</span>
           <h2><Link href={cur.href} prefetch={false}>{cur.title}</Link></h2>
           <p>
@@ -112,12 +112,12 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
       )}
       <div className="idx" ref={idx} role="group" aria-label="Choose a piece" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
         {pieces.map((p, k) => (
-          <button key={p.key} type="button" data-k={k} aria-current={k === i ? "true" : undefined} onClick={() => { setManual(true); go(k); }}>{p.short}</button>
+          <Link key={p.key} href={p.href} prefetch={false} data-k={k} aria-current={k === i ? "true" : undefined} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); setManual(true); go(k); }}>{p.short}</Link>
         ))}
         {channels.length ? (
           <>
             <span className="sep" aria-hidden="true" />
-            <button type="button" className="tx" data-k={work} aria-current={tuned ? "true" : undefined} onClick={tune} onMouseEnter={() => router.prefetch("/transmissions")} onFocus={() => router.prefetch("/transmissions")}><i className="live" aria-hidden="true" />Transmissions</button>
+            <Link href="/transmissions" prefetch={false} className="tx" data-k={work} aria-current={tuned ? "true" : undefined} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); tune(); }} onMouseEnter={() => router.prefetch("/transmissions")} onFocus={() => router.prefetch("/transmissions")}><i className="live" aria-hidden="true" />Transmissions</Link>
           </>
         ) : null}
       </div>

@@ -177,7 +177,7 @@ export default async function DispatchPostPage({ params }: DispatchPostPageProps
       {cover?.url ? (
         <figure className="cover">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cover.sizes?.hero?.url ?? cover.url} alt={cover.alt ?? ""} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" />
+          <img src={cover.sizes?.hero?.url ?? cover.url} alt={cover.alt || stripEmDashes(post.title)} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" />
         </figure>
       ) : null}
       {post.body ? (

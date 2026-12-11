@@ -14,12 +14,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   // Google ignores priority and changeFrequency; lastModified is what it uses
+  /* the newest edit in each collection dates the page that lists it */
+  const newest = (docs: { updatedAt?: string | null }[]) => {
+    const t = Math.max(0, ...docs.map((d) => (d.updatedAt ? Date.parse(d.updatedAt) : 0)));
+    return t ? { lastModified: new Date(t) } : {};
+  };
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl },
-    { url: `${baseUrl}/work` },
+    { url: baseUrl, ...newest([...work, ...projects]) },
+    { url: `${baseUrl}/work`, ...newest([...work, ...projects]) },
     { url: `${baseUrl}/services` },
-    { url: `${baseUrl}/studio` },
-    { url: `${baseUrl}/dispatch` },
+    { url: `${baseUrl}/studio`, ...newest(projects) },
+    { url: `${baseUrl}/dispatch`, ...newest(posts) },
     { url: `${baseUrl}/about` },
     { url: `${baseUrl}/transmissions` },
     { url: `${baseUrl}/contact` },
