@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SOCIAL } from "@/lib/deck";
 
 const NAV = [
@@ -22,6 +22,23 @@ function isCurrent(path: string, href: string) {
 export default function Chrome() {
   const path = usePathname() || "/";
   const [open, setOpen] = useState(false);
+  const mark = useRef<HTMLElement>(null);
+  /* the mark makes one slow turn over the length of a page, as it did before */
+  useEffect(() => {
+    const el = mark.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const turn = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      el.style.transform = `rotate(${((max > 0 ? scrollY / max : 0) * 360).toFixed(2)}deg)`;
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(turn); };
+    turn();
+    addEventListener("scroll", on, { passive: true });
+    addEventListener("resize", on);
+    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, [path]);
   const [shown, setShown] = useState(path);
   if (shown !== path) {
     setShown(path);
@@ -47,8 +64,11 @@ export default function Chrome() {
     <>
       <header className={`of-top${path === "/" || path === "/about" ? " on-frame" : ""}`}>
         <Link className="of-brand" href="/" prefetch={false}>
-          <b>Omar Kamel</b>
-          <span>AI creative &amp; production lead</span>
+          <i className="mark" ref={mark} aria-hidden="true" />
+          <span className="nm">
+            <b>Omar Kamel</b>
+            <span className="sub">AI creative &amp; production lead</span>
+          </span>
         </Link>
         <nav className="of-nav" aria-label="Site">
           <ul>
