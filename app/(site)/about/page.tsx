@@ -113,10 +113,12 @@ export default async function AboutPage() {
             <div className="of-logos">
               {clients.map((c) => {
                 const l = logoFor(c.name);
+                /* the Modern Media Factory mark is its parent's, Omnicom Group: name it as drawn */
+                const shown = l?.slug === "modern-media-factory" ? "Omnicom Group" : c.name;
                 return (
-                  <div key={c.name} className="lg" data-slug={l?.slug} title={c.name}>
+                  <div key={c.name} className="lg" data-slug={l?.slug} title={shown}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {l ? <img src={l.src} alt={c.name} loading="lazy" /> : <span>{c.name}</span>}
+                    {l ? <img src={l.src} alt={shown} loading="lazy" /> : <span>{c.name}</span>}
                   </div>
                 );
               })}
