@@ -206,9 +206,9 @@ html[data-theme="sand"] .m.hot { color: var(--accent-ink); }
 .of-writing { min-height: 100svh; display: flex; flex-direction: column; padding: clamp(120px, 16.6vh, 150px) var(--px) clamp(20px, 3vh, 28px); }
 .of-writing .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(40px, 6.6vw, 96px); align-items: start; }
 .of-writing ol { list-style: none; }
-.of-writing li a { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: baseline; padding: 14px 0; border-top: 1px solid rgba(231, 226, 214, .12); }
+.of-writing li a { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(231, 226, 214, .12); }
 .of-writing li .d { font: 400 11px/1 var(--mono); letter-spacing: .06em; color: rgba(231, 226, 214, .45); }
-.of-writing li .t { font-weight: 300; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.2; color: rgba(231, 226, 214, .55); transition: color .15s; }
+.of-writing li .t { font-weight: 300; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.3; color: rgba(231, 226, 214, .55); transition: color .15s; }
 .of-writing li a[data-on="true"] .t, .of-writing li a:hover .t { color: var(--sand); }
 .of-writing li a[data-on="true"] .d { color: var(--accent); }
 .of-writing li .x { display: none; }
