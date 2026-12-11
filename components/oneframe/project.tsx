@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ProjectDoc, WorkDoc } from "@/lib/payload/types";
 import { RichText } from "@/components/rich-text";
 import { toEmbedUrl } from "@/lib/embed-url";
-import { clientLabel, coverOf, embedSiteName, plainText, primaryEmbed, ratioOf, sentences, srcOf, yearOf } from "@/lib/deck";
+import { clientLabel, coverOf, embedSiteName, plainText, primaryEmbed, ratioOf, sentences, srcOf, srcSetOf, yearOf } from "@/lib/deck";
 import { pieceOf } from "@/lib/oneframe";
 import Player from "./player";
 
@@ -58,7 +58,7 @@ export default function Project({ doc, seq, kind }: { doc: Doc; seq: Doc[]; kind
               <iframe src={embed.src.replace(/[?&]autoplay=1/, "")} title={doc.title} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
             </div>
           ) : (
-            <Player img={srcOf(cover)} alt={cover?.alt || doc.title} embed={embed?.src ?? null} label="Play film" ratio={ratioOf(cover)} title={doc.title} />
+            <Player img={srcOf(cover)} set={srcSetOf(cover)} alt={cover?.alt || doc.title} embed={embed?.src ?? null} label="Play film" ratio={ratioOf(cover)} title={doc.title} />
           )}
           <div className="info">
             <span className="m hot">{kicker}</span>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /** The piece's still with a scarlet play button; the player loads only on click. */
-export default function Player({ img, alt, embed, label, ratio, title }: { img: string; alt: string; embed: string | null; label: string; ratio: number; title: string }) {
+export default function Player({ img, set, alt, embed, label, ratio, title }: { img: string; set?: string; alt: string; embed: string | null; label: string; ratio: number; title: string }) {
   const [on, setOn] = useState(false);
   return (
     <div className="of-frame" style={{ aspectRatio: String(on ? 16 / 9 : ratio) }}>
@@ -13,7 +13,7 @@ export default function Player({ img, alt, embed, label, ratio, title }: { img: 
         <>
           {img ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={img} alt={alt} fetchPriority="high" />
+            <img src={img} srcSet={set || undefined} sizes="(max-width: 960px) 100vw, 66vw" alt={alt} fetchPriority="high" />
           ) : null}
           {embed ? (
             <button type="button" className="play" onClick={() => setOn(true)}>

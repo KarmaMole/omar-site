@@ -64,7 +64,7 @@ export default function HomeFrame({ pieces }: { pieces: Piece[] }) {
         {pieces.map((p, k) =>
           seen.has(k) ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.key} src={p.img} alt={k === i ? p.alt : ""} aria-hidden={k === i ? undefined : true} className={k === i ? "on" : undefined} fetchPriority={k === 0 ? "high" : "low"} decoding="async" />
+            <img key={p.key} src={p.img} srcSet={p.set || undefined} sizes="100vw" alt={k === i ? p.alt : ""} aria-hidden={k === i ? undefined : true} className={k === i ? "on" : undefined} fetchPriority={k === 0 ? "high" : "low"} decoding="async" />
           ) : null,
         )}
       </div>

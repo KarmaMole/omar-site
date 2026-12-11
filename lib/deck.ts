@@ -42,6 +42,13 @@ export function srcOf(m: MediaUpload | null, size: "hero" | "card" = "hero"): st
   return (size === "card" ? m.sizes?.card?.url : m.sizes?.hero?.url) ?? m.url;
 }
 
+/** srcset for full-screen stills: the 1920 copy, plus the original when it is larger, so big and high-density screens get every pixel. */
+export function srcSetOf(m: MediaUpload | null): string {
+  const hero = m?.sizes?.hero;
+  if (!m?.url || !m.width || !hero?.url || !hero.width || m.width <= hero.width) return "";
+  return `${hero.url} ${hero.width}w, ${m.url} ${m.width}w`;
+}
+
 /** The first playable video (YouTube / Vimeo) or audio player (Spotify / SoundCloud). */
 export function primaryEmbed(media: MediaEmbed[] | null | undefined): { src: string; label: string; href: string; kind: MediaEmbed["type"] } | null {
   for (const m of media ?? []) {
