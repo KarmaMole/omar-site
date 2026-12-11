@@ -61,7 +61,7 @@ export default async function DispatchPage() {
   const month = (d: string) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "Asia/Dubai" }).toUpperCase();
   const list = posts.map((p) => {
     const { href, external } = dispatchHref(p);
-    return { key: String(p.id), href, external, date: p.date ? month(p.date) : "", title: stripEmDashes(p.title), excerpt: stripEmDashes(p.excerpt ?? "") };
+    return { key: String(p.id), href, external, date: p.date ? month(p.date) : "", title: stripEmDashes(p.title), excerpt: stripEmDashes(p.excerpt ?? ""), cat: p.categories?.[0] ?? "", pub: external && p.publicationName ? p.publicationName : "" };
   });
 
   return (

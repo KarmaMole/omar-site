@@ -6,7 +6,7 @@ import JsonLd from "@/components/json-ld";
 import Link from "next/link";
 import { QuickForm } from "@/components/oneframe/forms";
 import { getAllClients, getSiteSettings } from "@/lib/payload/queries";
-import { SOCIAL, plainText, srcOf } from "@/lib/deck";
+import { SOCIAL, plainText, srcOf, logoFor } from "@/lib/deck";
 import { crumbs, personJsonLd as personNode } from "@/lib/person";
 
 export const metadata: Metadata = {
@@ -103,7 +103,17 @@ export default async function AboutPage() {
         {clients.length > 0 ? (
           <section aria-labelledby="cl-h">
             <h2 id="cl-h">Clients</h2>
-            <p className="names">{clients.map((c) => c.name).join(", ")}.</p>
+            <div className="of-logos">
+              {clients.map((c) => {
+                const l = logoFor(c.name);
+                return (
+                  <div key={c.name} className="lg" data-slug={l?.slug} title={c.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {l ? <img src={l.src} alt={c.name} loading="lazy" /> : <span>{c.name}</span>}
+                  </div>
+                );
+              })}
+            </div>
           </section>
         ) : null}
         <section aria-labelledby="next-h">

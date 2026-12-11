@@ -67,6 +67,7 @@ const services = [
       { label: "MMD Website Redesign", href: "/work/mansour-site-redesign" },
       { label: "Human Impact", href: "https://humanimpact.news" },
       { label: "Savage Impulse", href: "https://savageimpulse.com" },
+      { label: "Transmissions", href: "/transmissions" },
     ],
   },
   {

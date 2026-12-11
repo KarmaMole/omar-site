@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-export type Post = { key: string; href: string; external: boolean; date: string; title: string; excerpt: string };
+export type Post = { key: string; href: string; external: boolean; date: string; title: string; excerpt: string; cat: string; pub: string };
 
 /** Titles on the left; the one under the pointer (or focus) shows its opening on the right. */
 export default function WritingList({ posts, serif }: { posts: Post[]; serif: string }) {
@@ -18,6 +18,13 @@ export default function WritingList({ posts, serif }: { posts: Post[]; serif: st
               <span className="d">{p.date}</span>
               <span>
                 <span className={`t ${serif}`}>{p.title}</span>
+                {p.cat || p.pub ? (
+                  <span className="k">
+                    {p.cat}
+                    {p.cat && p.pub ? " · " : ""}
+                    {p.pub ? <>on {p.pub} <span aria-hidden="true">↗</span></> : null}
+                  </span>
+                ) : null}
                 {p.excerpt ? <span className="x">{p.excerpt}</span> : null}
               </span>
             </>
