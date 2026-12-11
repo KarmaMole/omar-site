@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { FEED, OG_BASE, TWITTER_BASE } from "@/lib/meta-base";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/json-ld";
-import DeckRoot from "@/components/deck/deck-root";
-import { ItemDeck } from "@/components/deck/item-deck";
+import Project from "@/components/oneframe/project";
 import { getProjectBySlug, getAllProjectSlugs, getDeckProjects } from "@/lib/payload/queries";
 import { SITE_URL } from "@/lib/constants";
 import { PERSON_REF } from "@/lib/person";
@@ -91,10 +90,10 @@ export default async function StudioDetailPage({ params }: StudioDetailPageProps
   const seq = await getDeckProjects();
 
   return (
-    <DeckRoot mode="deck" name={project.title}>
+    <>
       <JsonLd data={projectJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <ItemDeck doc={project} seq={seq} kind="studio" />
-    </DeckRoot>
+      <Project doc={project} seq={seq} kind="studio" />
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import TronGame from "@/components/tron-game";
+import "./tron.css";
 
 export const metadata: Metadata = {
   title: "Grid Override",
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function PlayPage() {
-  return <TronGame />;
+  return (
+    <div className="tron-scope">
+      <TronGame />
+    </div>
+  );
 }

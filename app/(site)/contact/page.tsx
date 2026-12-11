@@ -1,13 +1,8 @@
-export const revalidate = 60;
 
 import type { Metadata } from "next";
 import { FEED, OG_BASE, TWITTER_BASE } from "@/lib/meta-base";
 import ObfuscatedEmail from "@/components/obfuscated-email";
-import DeckRoot from "@/components/deck/deck-root";
-import DeckContactForm from "@/components/deck/contact-form";
-import { TitleSlide } from "@/components/deck/parts";
-import { PieceFig } from "@/components/deck/work-piece";
-import { getDeckWork } from "@/lib/payload/queries";
+import { ContactForm } from "@/components/oneframe/forms";
 import { SOCIAL } from "@/lib/deck";
 import JsonLd from "@/components/json-ld";
 import { crumbs } from "@/lib/person";
@@ -35,30 +30,26 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ContactPage() {
-  const work = await getDeckWork();
-  const storm = work.find((w) => w.slug === "storm-ai-short");
-
+export default function ContactPage() {
   return (
-    <DeckRoot mode="doc">
+    <section className="of-page">
       <JsonLd data={crumbs("Contact", "/contact")} />
-      <TitleSlide short kicker="Contact" light="Let's" bold="Talk" sub="usually one call. a few lines about the project is enough. i read every message and reply myself." />
-      <div className="wrap">
-        <div className="ct">
-          <DeckContactForm />
-          <aside className="ct-side" aria-label="Elsewhere">
-            {storm ? <div className="stage" style={{ display: "block" }}><PieceFig doc={storm} /></div> : null}
-            <ul className="facts">
-              <li><span>Email</span><ObfuscatedEmail user="omar" domain="omarkamel.com" className="more" /></li>
-              <li><span>Based in</span>Dubai, UAE</li>
-              <li><span>Working at</span>Optix (Publicis Groupe)</li>
-              {SOCIAL.map((s) => (
-                <li key={s.name}><span>{s.name}</span><a href={s.url} target="_blank" rel="noopener noreferrer">{s.url.replace(/^https?:\/\/(www\.)?/, "")}</a></li>
-              ))}
-            </ul>
-          </aside>
-        </div>
+      <header>
+        <span className="m hot">Let&apos;s talk</span>
+        <h1>Tell me what you&apos;re making. I&apos;ll tell you how I&apos;d make it.</h1>
+        <p>A few lines about the project is enough. I read every message and reply myself.</p>
+      </header>
+      <div className="of-contact">
+        <ContactForm />
+        <aside aria-label="Elsewhere">
+          <div><span className="m">Email</span><ObfuscatedEmail user="omar" domain="omarkamel.com" className="ul" /></div>
+          <div><span className="m">Based in</span>Dubai, UAE</div>
+          <div><span className="m">Working at</span>Optix (Publicis Groupe)</div>
+          {SOCIAL.map((x) => (
+            <div key={x.name}><span className="m">{x.name}</span><a href={x.url} target="_blank" rel="noopener noreferrer">{x.url.replace(/^https?:\/\/(www\.)?/, "")}</a></div>
+          ))}
+        </aside>
       </div>
-    </DeckRoot>
+    </section>
   );
 }

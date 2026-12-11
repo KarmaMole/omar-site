@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { FEED, OG_BASE, TWITTER_BASE } from "@/lib/meta-base";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/json-ld";
-import DeckRoot from "@/components/deck/deck-root";
-import { ItemDeck } from "@/components/deck/item-deck";
+import Project from "@/components/oneframe/project";
 import { getWorkBySlug, getAllWorkSlugs, getDeckWork } from "@/lib/payload/queries";
 import { SITE_URL } from "@/lib/constants";
 import { PERSON_REF } from "@/lib/person";
@@ -109,10 +108,10 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
   const seq = await getDeckWork();
 
   return (
-    <DeckRoot mode="deck" name={work.title}>
+    <>
       <JsonLd data={workJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <ItemDeck doc={work} seq={seq} kind="work" />
-    </DeckRoot>
+      <Project doc={work} seq={seq} kind="work" />
+    </>
   );
 }

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import DeckChrome from "@/components/deck/chrome";
+import Chrome from "@/components/oneframe/chrome";
 import { SITE_URL } from "@/lib/constants";
 import "../globals.css";
-import "./deck.css";
+import "./oneframe.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,6 +13,16 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+/* the archive is the one sand page: set the theme before first paint so it never flashes stone */
+const THEME = `document.documentElement.dataset.theme=/^\\/(work|studio)\\/?$/.test(location.pathname)?"sand":"stone"`;
 
 export const metadata: Metadata = {
   title: {
@@ -39,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E7E2D6",
+  themeColor: "#1C1917",
 };
 
 export default function SiteLayout({
@@ -48,14 +58,15 @@ export default function SiteLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} style={{ ["--body" as string]: "var(--font-inter), ui-sans-serif, system-ui, sans-serif" }}>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
         <link rel="preload" href="/fonts/metropolis-semibold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/metropolis-medium.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         <a href="#main-content" className="skip">Skip to content</a>
-        <DeckChrome />
+        <Chrome />
         <main id="main-content">{children}</main>
         <Analytics />
       </body>
