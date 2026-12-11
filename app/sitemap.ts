@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/studio` },
     { url: `${baseUrl}/dispatch` },
     { url: `${baseUrl}/about` },
+    { url: `${baseUrl}/transmissions` },
     { url: `${baseUrl}/contact` },
   ];
 

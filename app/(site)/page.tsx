@@ -13,6 +13,7 @@ import {
 import { fillRecentSlots } from "@/lib/payload/homepage";
 import type { WorkDoc } from "@/lib/payload/types";
 import { pieceOf } from "@/lib/oneframe";
+import { CHANNELS } from "@/lib/transmissions";
 import { SITE_URL } from "@/lib/constants";
 import { PERSON_REF, personJsonLd as personNode } from "@/lib/person";
 
@@ -80,7 +81,7 @@ export default async function HomePage() {
       <JsonLd data={personJsonLd} />
       <JsonLd data={websiteJsonLd} />
       <h1 className="sr">Omar Kamel, AI creative and production lead</h1>
-      <HomeFrame pieces={pieces} />
+      <HomeFrame pieces={pieces} channels={CHANNELS.map((c) => c.name)} />
     </>
   );
 }

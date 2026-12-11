@@ -375,3 +375,48 @@ html[data-theme="sand"] .of-top { background: linear-gradient(180deg, var(--sand
 @media (prefers-reduced-motion: reduce) {
   .of-home .stage img { transition: none; }
 }
+
+/* Transmissions (2026-12): a live dot, the homepage channel, and the Signal page */
+.live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(230, 57, 70, .22), 0 0 12px var(--accent); margin-right: 10px; vertical-align: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .live { animation: of-live 2.4s ease-in-out infinite; }
+  @keyframes of-live { 50% { box-shadow: 0 0 0 7px rgba(230, 57, 70, 0), 0 0 6px var(--accent); } }
+}
+.of-home .idx .sep { flex: none; width: 1px; height: 16px; align-self: center; background: rgba(231, 226, 214, .3); }
+.of-home .idx .tx { color: rgba(231, 226, 214, .8); }
+.of-home .tx-ch { position: absolute; inset: 0; background: var(--stone); opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+.of-home .tx-ch.on { opacity: 1; visibility: visible; transition: opacity .15s ease; }
+.of-home .tx-ch canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: .09; }
+.of-home .tx-ch.on canvas { animation: of-static .9s ease-out; }
+@keyframes of-static { 0% { opacity: .55; } 70% { opacity: .3; } 100% { opacity: .09; } }
+.of-home .tx-ch .names { position: absolute; right: var(--px); top: 50%; transform: translateY(-58%); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.of-home .tx-ch .names span { font: 600 clamp(36px, 5.4vw, 84px)/1 var(--display); letter-spacing: -.03em; color: rgba(231, 226, 214, .14); }
+.of-home .tx-ch .names small { font: 400 11px/1 var(--mono); letter-spacing: .1em; color: var(--accent); margin-right: 14px; vertical-align: super; }
+@media (max-width: 760px) { .of-home .tx-ch .names { left: var(--px); right: auto; top: 26%; align-items: flex-start; } }
+
+.of-signal { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: clamp(32px, 5vw, 72px); padding: clamp(120px, 17vh, 150px) var(--px) 130px; overflow: hidden; }
+.of-signal .kick { position: absolute; top: clamp(120px, 17vh, 150px); left: var(--px); color: var(--text); }
+.of-signal .names { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding-top: 40px; }
+.of-signal .names button { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: clamp(12px, 1.6vw, 22px); font: 600 clamp(48px, 8.2vw, 124px)/.98 var(--display); letter-spacing: -.035em; color: rgba(231, 226, 214, .16); transition: color .25s ease; }
+.of-signal .names button small { font: 400 12px/1 var(--mono); letter-spacing: .1em; color: var(--muted); align-self: flex-start; padding-top: .6em; transition: color .25s ease; }
+.of-signal .names button:hover { color: rgba(231, 226, 214, .4); }
+.of-signal .names button[aria-selected="true"] { color: var(--sand); }
+.of-signal .names button[aria-selected="true"] small { color: var(--accent); }
+.of-signal .names button:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.of-signal .panel { align-self: end; border-left: 1px solid var(--line); padding-left: clamp(20px, 2.6vw, 36px); animation: of-tune .35s ease; }
+@keyframes of-tune { from { opacity: 0; transform: translateY(6px); } }
+.of-signal .panel .dim { color: var(--muted); }
+.of-signal .panel h2 { font: 600 26px/1.1 var(--display); margin: 14px 0 10px; }
+.of-signal .panel .tx { color: var(--soft); font-size: 15px; }
+.of-signal .panel ol { list-style: none; margin: 22px 0; border-top: 1px solid var(--line); }
+.of-signal .panel li { display: flex; gap: 12px; font-size: 13.5px; line-height: 1.45; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--soft); }
+.of-signal .panel li b { flex: none; font: 400 11px/1.9 var(--mono); color: var(--accent); }
+.of-signal .panel li a:hover { color: var(--text); }
+.of-signal .panel .go { font-size: 14px; }
+.of-signal .wave { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px; opacity: .55; pointer-events: none; }
+@media (max-width: 960px) {
+  .of-signal { grid-template-columns: 1fr; padding-bottom: 150px; }
+  .of-signal .names { padding-top: 56px; }
+  .of-signal .panel { align-self: start; border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .of-signal .panel, .of-home .tx-ch.on canvas { animation: none; } }
