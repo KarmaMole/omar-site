@@ -1,0 +1,42 @@
+/* /play: the Tron easter egg keeps the brand kit's sand look inside its own scope. */
+.tron-scope {
+  --bg: #E7E2D6; --surface: #DED9CD; --text: #1C1917; --muted: #67635E; --border: #C7C2B7;
+  --pad-x: clamp(20px, 4.4vw, 76px); --pad-t: clamp(68px, 10vh, 92px);
+  background: var(--bg); color: var(--text); min-height: 100svh; color-scheme: light;
+}
+/* ---------------------------------------------------------------- /play: the Tron easter egg, in the kit */
+.tron { position: relative; display: flex; flex-direction: column; height: 100vh; height: 100svh; padding: calc(var(--pad-t) * .8 + 28px) var(--pad-x) 28px; user-select: none; overflow: hidden; touch-action: none; }
+.tron-skip { position: absolute; top: calc(var(--pad-t) * .8 + 12px); right: var(--pad-x); z-index: 40; font: 500 10px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+.tron-skip:hover { color: var(--text); border-color: var(--text); }
+.tron-area { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tron-area canvas { display: block; transition: opacity .5s; }
+.tron-area canvas.hide { opacity: 0; }
+.tron-boot { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--bg); }
+.tron-boot > div { font: 500 14px/1.7 ui-monospace, "SFMono-Regular", Consolas, monospace; color: var(--text); padding: 32px; max-width: 34rem; }
+.tron-boot .gap { height: 1em; }
+.tron-boot .caret { display: inline-block; width: 8px; height: 16px; background: var(--accent); animation: tron-blink 1s steps(2) infinite; }
+.tron-boot .blink { color: var(--accent-ink); animation: tron-blink 1s steps(2) infinite; }
+@keyframes tron-blink { 50% { opacity: 0; } }
+.tron-over { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; }
+.tron-panel { background: var(--bg); border: 1px solid var(--text); padding: clamp(28px, 4vw, 48px); text-align: center; display: grid; gap: 16px; justify-items: center; max-width: 30rem; }
+.tron-panel > img { width: 40px; height: 40px; }
+.tron-panel h2, .tron-title { font: 600 clamp(24px, 2.6vw, 34px)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.tron-title.lost { color: var(--accent-ink); }
+.tron-copy { font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+.tron-copy .small { font-size: 12px; }
+.tron-copy .narrow { display: none; }
+.tron-actions { display: grid; gap: 14px; justify-items: center; }
+.tron-cta { display: inline-flex; background: var(--accent-ink); color: #FFF; font: 600 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; padding: 15px 24px; text-decoration: none; }
+.tron-cta:hover { background: var(--accent-deep); }
+.tron-hud { position: absolute; top: calc(var(--pad-t) * .8 + 6px); left: 0; right: 0; z-index: 10; display: flex; justify-content: center; gap: 24px; font: 600 11px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; }
+.tron-hud .you { color: var(--accent); }
+.tron-touch { position: absolute; bottom: 16px; left: 0; right: 0; z-index: 10; text-align: center; font-size: 12px; color: var(--muted); display: none; }
+@media (max-width: 767px) {
+  .tron-copy .wide { display: none; }
+  .tron-copy .narrow { display: block; }
+  .tron-touch { display: block; }
+  .tron { padding: 92px 16px 40px; }
+  .tron-skip, .tron-hud { top: 68px; }
+}
+
+.tron-scope .more { color: var(--accent-ink, #C71926); border-bottom: 1px solid currentColor; text-decoration: none; }

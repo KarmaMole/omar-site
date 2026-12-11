@@ -3,10 +3,10 @@ export const revalidate = 60;
 import type { Metadata } from "next";
 import { FEED, OG_BASE, TWITTER_BASE } from "@/lib/meta-base";
 import JsonLd from "@/components/json-ld";
-import DeckRoot from "@/components/deck/deck-root";
-import { ClientsSlide, EndSlide, Fig, Head, More, Piece, TextSlide } from "@/components/deck/parts";
+import Link from "next/link";
+import { QuickForm } from "@/components/oneframe/forms";
 import { getAllClients, getSiteSettings } from "@/lib/payload/queries";
-import { plainText, ratioOf, srcOf } from "@/lib/deck";
+import { SOCIAL, plainText, srcOf } from "@/lib/deck";
 import { crumbs, personJsonLd as personNode } from "@/lib/person";
 
 export const metadata: Metadata = {
@@ -53,59 +53,65 @@ export default async function AboutPage() {
   const paras = bioParagraphs(settings.aboutBio);
 
   return (
-    <DeckRoot mode="deck" name="About">
+    <>
       <JsonLd data={personJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <Piece chapter="who" chapterName="About" title="Different runtimes, same core logic"
-        head={<Head as="h1" client="Omar Kamel" project="About" desc="online, karmamole · based in dubai, uae" />}
-        figs={photo ? <Fig ratio={ratioOf(photo, 0.75)} src={srcOf(photo)} alt={photo.alt || "Omar Kamel"} eager /> : null}>
-        <p className="lead">Different runtimes, same core logic: find the medium, tell the story, ship it.</p>
-        {paras[0] ? <p>{paras[0]}</p> : null}
-        <div className="links"><More href="/play">The CV, behind /play</More></div>
-      </Piece>
-      {paras.length > 1 && (
-        <TextSlide chapter="who" chapterName="About" title="Before AI" width={1040}
-          head={<Head client="Before AI" project="Twenty Years" desc="broadcast, production, music, comics, writing" />}>
-          <p className="quote">Broadcast in Italy. A production house in Cairo. <b>Cloud workflows for TV networks in Dubai.</b></p>
-          <div className="prose"><p>{paras[1]}</p></div>
-        </TextSlide>
-      )}
-      <TextSlide chapter="who" chapterName="About" title="In numbers"
-        head={<Head client="In Numbers" project="So Far" desc="every one of them is in the bio" />}>
-        <div className="figs">
-          <div><b>20<em>+</em></b><span>years across three countries</span></div>
-          <div><b>5</b><span>albums released</span></div>
-          <div><b>2M<em>+</em></b><span>views on 6DOF Reviews</span></div>
-          <div><b>1M<em>+</em></b><span>reads on a single Medium article</span></div>
+      <section className="of-about">
+        <div className="photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {photo ? <img src={srcOf(photo)} alt={photo.alt || "Omar Kamel"} fetchPriority="high" /> : null}
         </div>
-      </TextSlide>
-      <TextSlide chapter="who" chapterName="About" title="The runtime so far"
-        head={<Head client="The Runtime" project="So Far" desc="three countries, one way of working" />}>
-        <div className="split3" style={{ ["--n" as string]: 4 }}>
-          <div><span className="no">Italy</span><h3>A.R.T. TV</h3><p className="kind">broadcast, where it started</p><p>Broadcast television in Italy.</p></div>
-          <div><span className="no">Cairo</span><h3>KAYAN</h3><p className="kind">production house, co-founded</p><p>Spots for Coca&#8209;Cola, Mansour Group, Metro Markets, Cartier, Swarovski and Christie&apos;s.</p></div>
-          <div><span className="no">Dubai</span><h3>SAWA Media</h3><p className="kind">cloud workflows</p><p>Cloud-based workflows for international TV networks.</p></div>
-          <div><span className="no">Now</span><h3>Optix</h3><p className="kind">publicis groupe</p><p>An AI production and creative lead, for e&amp;, GMC and Saudia Airlines.</p></div>
+        <div className="side">
+          <div className="cols">
+            <div className="bio">
+              <h1>Find the medium, tell the story, ship it.</h1>
+              <p>An AI production and creative lead at Optix (Publicis Groupe), wiring generative AI into real production pipelines for clients like e&amp;, GMC and Saudia Airlines.</p>
+              <p>Before AI, 20+ years across three countries. Broadcast in Italy. A production house in Cairo. Cloud workflows for TV networks in Dubai.</p>
+              <a className="ul" href="#longer">The longer version</a>
+            </div>
+            <QuickForm />
+          </div>
+          <div className="foot">
+            <span>Based in Dubai, UAE</span>
+            <div>{SOCIAL.map((x) => <a key={x.name} href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a>)}</div>
+          </div>
         </div>
-      </TextSlide>
-      {paras.length > 2 && (
-        <TextSlide chapter="who" chapterName="About" title="The hybrid runtime" width={1040}
-          head={<Head client="The Hybrid" project="Runtime" desc="what the work runs on today" />}>
-          <p className="quote">As comfortable behind a DSLR as <b>inside a ComfyUI pipeline.</b></p>
-          <div className="prose">{paras.slice(2, 4).map((t) => <p key={t}>{t}</p>)}</div>
-        </TextSlide>
-      )}
-      <TextSlide chapter="who" chapterName="About" title="The toolkit"
-        head={<Head client="The Toolkit" project="Daily" desc="what is open on the desk" />}>
-        <div className="split3" style={{ ["--n" as string]: 4 }}>
-          {skills.map((g) => (
-            <div key={g.category}><span className="no">{g.category}</span><p>{g.items.join(", ")}</p></div>
-          ))}
-        </div>
-      </TextSlide>
-      {clients.length > 0 && <ClientsSlide names={clients.map((c) => c.name)} chapter="who" chapterName="About" />}
-      <EndSlide />
-    </DeckRoot>
+      </section>
+
+      <div className="of-longer" id="longer">
+        {paras.length > 0 ? (
+          <section aria-labelledby="bio-h">
+            <h2 id="bio-h">The longer version</h2>
+            <div className="prose">{paras.map((t) => <p key={t}>{t}</p>)}</div>
+          </section>
+        ) : null}
+        <section aria-labelledby="run-h">
+          <h2 id="run-h">The runtime so far</h2>
+          <div className="runs">
+            <div><span className="m">Italy</span><b>A.R.T. TV</b><p>Broadcast television in Italy, where it started.</p></div>
+            <div><span className="m">Cairo</span><b>KAYAN</b><p>A production house, co-founded. Spots for Coca&#8209;Cola, Mansour Group, Metro Markets, Cartier, Swarovski and Christie&apos;s.</p></div>
+            <div><span className="m">Dubai</span><b>SAWA Media</b><p>Cloud-based workflows for international TV networks.</p></div>
+            <div><span className="m">Now</span><b>Optix</b><p>Publicis Groupe. An AI production and creative lead, for e&amp;, GMC and Saudia Airlines.</p></div>
+          </div>
+        </section>
+        <section aria-labelledby="kit-h">
+          <h2 id="kit-h">The toolkit</h2>
+          <div className="runs">
+            {skills.map((g) => <div key={g.category}><span className="m">{g.category}</span><p style={{ marginTop: 6 }}>{g.items.join(", ")}</p></div>)}
+          </div>
+        </section>
+        {clients.length > 0 ? (
+          <section aria-labelledby="cl-h">
+            <h2 id="cl-h">Clients</h2>
+            <p className="names">{clients.map((c) => c.name).join(", ")}.</p>
+          </section>
+        ) : null}
+        <section aria-labelledby="next-h">
+          <h2 id="next-h">Elsewhere</h2>
+          <p className="names"><Link className="ul" href="/services" prefetch={false}>Services</Link> &nbsp; <Link className="ul" href="/play" prefetch={false}>The CV, behind /play</Link></p>
+        </section>
+      </div>
+    </>
   );
 }
 

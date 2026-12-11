@@ -8,16 +8,12 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div data-mode="doc">
-      <section className="slide title-slide lost">
-        <div>
-          <span className="no">Error</span>
-          <h1>Something <b>Broke</b></h1>
-          <p className="sub">sorry, this page hit a problem. please try again.</p>
-          {error.digest ? <p className="sub">Reference: {error.digest}</p> : null}
-          <p style={{ marginTop: 26 }}><button type="button" className="more" onClick={reset}>Try again <span aria-hidden="true">&rarr;</span></button></p>
-        </div>
-      </section>
-    </div>
+    <section className="of-lost">
+      <span className="m hot">Error</span>
+      <h1>Something broke.</h1>
+      <p>Sorry, this page hit a problem. Please try again.</p>
+      {error.digest ? <p className="m">Reference: {error.digest}</p> : null}
+      <p className="row"><button type="button" className="of-btn" onClick={reset}>Try again</button></p>
+    </section>
   );
 }

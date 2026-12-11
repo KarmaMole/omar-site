@@ -4,11 +4,10 @@ import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "@/components/json-ld";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import DeckRoot from "@/components/deck/deck-root";
-import { EndSlide, More } from "@/components/deck/parts";
-import { Group } from "@/components/deck/archive";
-import { DispatchCard } from "@/components/deck/dispatch-card";
-import { clientLabel, coverOf, displayTitle } from "@/lib/deck";
+import Link from "next/link";
+import { clientLabel, displayTitle } from "@/lib/deck";
+import { dispatchHref } from "@/lib/dispatch-link";
+import { pieceOf } from "@/lib/oneframe";
 import { splitBodyByEmbeds } from "@/lib/parse-embeds";
 import { toEmbedUrl } from "@/lib/embed-url";
 import { getBlogPostBySlug, getAllBlogSlugs, getRecentBlogPosts, getDeckWork } from "@/lib/payload/queries";
@@ -159,62 +158,77 @@ export default async function DispatchPostPage({ params }: DispatchPostPageProps
     .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
   const fromWork = [...new Map([...named, ...newestAi].map((w) => [w.slug, w])).values()].slice(0, 3);
 
+  const month = (d: string) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "Asia/Dubai" }).toUpperCase();
+
   return (
-    <DeckRoot mode="doc">
+    <article className="of-article">
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <section className="slide title-slide a-title" data-title={post.title}>
-        <header className="head">
-          <span className="no">Dispatch{post.date ? ` · ${formatDateShort(post.date)}` : ""}</span>
-          <h1>{post.title}</h1>
-          {post.excerpt ? <p className={`stand ${sourceSerif.className}`}>{stripEmDashes(post.excerpt)}</p> : null}
-          <div className="meta">
-            <span><b>Omar Kamel</b></span>
-            <span>{minutes} min read</span>
-            {post.categories?.length ? <span>{post.categories.join(" · ")}</span> : null}
-          </div>
-        </header>
-        {cover?.url ? (
-          <figure className="a-cover" style={{ ["--r" as string]: cover.width && cover.height ? (cover.width / cover.height).toFixed(4) : "1.7778" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={cover.sizes?.hero?.url ?? cover.url} alt={cover.alt ?? ""} fetchPriority="high" />
-          </figure>
-        ) : null}
-      </section>
-      <div className="wrap">
-        {post.body ? (
-          <article className={`prose-long serif ${sourceSerif.className}`}>
-            {splitBodyByEmbeds(body).map((seg, i) =>
-              seg.kind === "text" ? (
-                <Markdown key={i} remarkPlugins={[remarkGfm]} components={markdownComponents}>{seg.content}</Markdown>
-              ) : (
-                <div key={i} className={`embed${seg.embed.type === "spotify" || seg.embed.type === "soundcloud" ? " audio" : ""}`}>
-                  <iframe src={toEmbedUrl(seg.embed.type, seg.embed.url)} title={post.title} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
-                </div>
-              ),
-            )}
-          </article>
-        ) : null}
-        {tags.length > 0 ? <p className="a-tags">{tags.join(" · ")}</p> : null}
-        <div className="a-end">
-          <More href="/dispatch">All dispatches</More>
-          <More href="/feed.xml" external>Follow by RSS</More>
+      <header>
+        <span className="m hot">Writing{post.date ? ` · ${formatDateShort(post.date)}` : ""}</span>
+        <h1>{stripEmDashes(post.title)}</h1>
+        {post.excerpt ? <p className={`stand ${sourceSerif.className}`}>{stripEmDashes(post.excerpt)}</p> : null}
+        <div className="meta">
+          <span className="m">Omar Kamel</span>
+          <span className="m">{minutes} min read</span>
+          {post.categories?.length ? <span className="m">{post.categories.join(" · ")}</span> : null}
+        </div>
+      </header>
+      {cover?.url ? (
+        <figure className="cover">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={cover.sizes?.hero?.url ?? cover.url} alt={cover.alt ?? ""} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" />
+        </figure>
+      ) : null}
+      {post.body ? (
+        <div className={`body ${sourceSerif.className}`}>
+          {splitBodyByEmbeds(body).map((seg, i) =>
+            seg.kind === "text" ? (
+              <Markdown key={i} remarkPlugins={[remarkGfm]} components={markdownComponents}>{seg.content}</Markdown>
+            ) : (
+              <div key={i} className={`embed${seg.embed.type === "spotify" || seg.embed.type === "soundcloud" ? " audio" : ""}`}>
+                <iframe src={toEmbedUrl(seg.embed.type, seg.embed.url)} title={post.title} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
+              </div>
+            ),
+          )}
+        </div>
+      ) : null}
+      <footer className="end">
+        {tags.length > 0 ? <p className="m">{tags.join(" · ")}</p> : null}
+        <div className="row">
+          <Link className="ul" href="/dispatch" prefetch={false}>All writing</Link>
+          <a className="ul" href="/feed.xml">Follow by RSS</a>
         </div>
         {keep.length > 0 ? (
-          <section className="yr keep">
-            <header><h2>Keep Reading</h2><span className="count">{String(keep.length).padStart(2, "0")} dispatches</span></header>
-            <ol className="dgrid">{keep.map((p) => <DispatchCard key={p.id} post={p} />)}</ol>
+          <section aria-labelledby="keep-h">
+            <h2 id="keep-h" className="m" style={{ marginBottom: 8 }}>Keep reading</h2>
+            <ol className="keep">
+              {keep.map((p) => {
+                const { href, external } = dispatchHref(p);
+                const inner = <><span className="m">{p.date ? month(p.date) : ""}</span><span className={`t ${sourceSerif.className}`}>{stripEmDashes(p.title)}</span></>;
+                return <li key={p.id}>{external ? <a href={href} target="_blank" rel="noopener noreferrer">{inner}</a> : <Link href={href} prefetch={false}>{inner}</Link>}</li>;
+              })}
+            </ol>
           </section>
         ) : null}
         {fromWork.length > 0 ? (
-          <Group title="From the Work" sub={named.length ? "the pieces this dispatch is about, then the newest" : "the newest ai production"} count={fromWork.length} start={0}
-            items={fromWork.map((w) => {
-              const label = clientLabel(w.client);
-              return { key: w.slug, href: `/work/${w.slug}`, cover: coverOf(w), client: label, title: displayTitle(w.title, label), sub: (w.categories ?? []).join(", ").toLowerCase(), cats: [] };
-            })} />
+          <section aria-labelledby="fw-h">
+            <h2 id="fw-h" className="m" style={{ marginBottom: 12 }}>From the work</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 20 }}>
+              {fromWork.map((w) => {
+                const pc = pieceOf(w, "work");
+                return (
+                  <Link key={pc.key} href={pc.href} prefetch={false} style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14 }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {pc.thumb ? <img src={pc.thumb} alt="" loading="lazy" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover" }} /> : null}
+                    <span>{pc.title}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
         ) : null}
-      </div>
-      <EndSlide />
-    </DeckRoot>
+      </footer>
+    </article>
   );
 }

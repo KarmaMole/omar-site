@@ -2,13 +2,11 @@ export const revalidate = 60;
 
 import type { Metadata } from "next";
 import { FEED, OG_BASE, TWITTER_BASE } from "@/lib/meta-base";
-import DeckRoot from "@/components/deck/deck-root";
-import { EndSlide, Fig, Head, More, Piece, TextSlide } from "@/components/deck/parts";
-import { PieceFig } from "@/components/deck/work-piece";
+import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import { getDeckProjects, getDeckWork } from "@/lib/payload/queries";
 import { crumbs } from "@/lib/person";
-import { coverOf, pad, ratioOf, sentences, srcOf } from "@/lib/deck";
+import { pad } from "@/lib/deck";
 
 const SERVICES_DESC =
   "AI video and motion, AI training for marketing teams, websites and apps, film production, and branding and design. Independent projects from Omar Kamel in Dubai.";
@@ -121,21 +119,6 @@ const steps = [
   },
 ];
 
-/** The picture beside each service: a cover from the CMS of work that shows it. */
-const VISUALS: Record<string, string> = {
-  "AI Video & Motion": "storm-ai-short",
-  "Production & Film": "ilo-working-mothers",
-  "Branding & Design": "sawabusinesscards",
-  "Websites & Apps": "mansour-site-redesign",
-};
-
-/** Websites & Apps shows the MMD site (its walkthrough film), then the Savage Impulse apps themselves (screens from savageimpulse.com). */
-const APPS = [
-  { name: "Plekto", src: "/deck/apps/plekto.jpg", w: 1600, h: 993 },
-  { name: "Trova", src: "/deck/apps/trova.jpg", w: 1440, h: 900 },
-  { name: "Vid QuikTools", src: "/deck/apps/vid-quiktools.jpg", w: 600, h: 704 },
-];
-
 const WORKSHOP = [
   ["AI Today: Where We Actually Are", "1.5 hours"],
   ["AI for Content Creation", "2 hours"],
@@ -147,73 +130,50 @@ const WORKSHOP = [
 
 export default async function ServicesPage() {
   const [work, projects] = await Promise.all([getDeckWork(), getDeckProjects()]);
-  const bySlug = new Map(work.map((w) => [w.slug, w]));
+  const slugs = new Set(work.map((w) => w.slug));
   const studioSlugs = new Set(projects.map((p) => p.slug));
   /* references are typed in by hand; one whose piece was renamed or hidden is dropped rather than linking to a 404 */
   const live = (href: string) =>
-    href.startsWith("/work/") ? bySlug.has(href.slice(6)) : href.startsWith("/studio/") ? studioSlugs.has(href.slice(8)) : true;
-  const refsOf = (sv: (typeof services)[number]) => sv.references.filter((r) => live(r.href));
+    href.startsWith("/work/") ? slugs.has(href.slice(6)) : href.startsWith("/studio/") ? studioSlugs.has(href.slice(8)) : true;
   const id = (label: string) => label.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 
   return (
-    <DeckRoot mode="deck" name="Services">
+    <section className="of-page">
       <JsonLd data={crumbs("Services", "/services")} />
-      <Piece chapter="intro" chapterName="Services" title="Independent projects"
-        head={<Head as="h1" client="Services" project="Independent Projects" desc="five things i do, one person, no handoffs" />}
-        figs={[...Object.entries(VISUALS).flatMap(([label, slug]) => {
-            const d = bySlug.get(slug);
-            const c = d ? coverOf(d) : null;
-            return c ? [<Fig key={slug} ratio={ratioOf(c)} src={srcOf(c)} alt={label} href={`#${id(label)}`} tag={label} eager />] : [];
-          })]}>
-        <p className="lead">Alongside my work as an AI production and creative lead at Optix (Publicis Groupe), I take on a small number of independent projects.</p>
-        <ol className="facts">
-          {services.map((sv, i) => (
-            <li key={sv.label}><span>{pad(i + 1)}</span><a href={`#${id(sv.label)}`}>{sv.label}</a></li>
-          ))}
-        </ol>
-      </Piece>
-      {services.map((sv, i) => {
-        const head = <Head client={sv.label} desc={`${pad(i + 1)} of ${pad(services.length)}: ${refsOf(sv).map((r) => r.label.toLowerCase()).join(", ")}`} />;
-        if (sv.label.startsWith("AI Consultation")) {
-          return (
-            <TextSlide key={sv.label} id={id(sv.label)} chapter={id(sv.label)} chapterName={sv.label} title={sv.label} width={980} head={head}>
-              <p className="lead" style={{ font: "500 clamp(16px, 1.25vw, 19px)/1.35 var(--display)", maxWidth: "62ch", marginBottom: 18 }}>{sv.description}</p>
-              <ol className="list">
-                {WORKSHOP.map(([t, h], k) => (
-                  <li key={t}><span className="d">{pad(k + 1)}</span><span className="t">{t}</span><span className="r">{h}</span></li>
-                ))}
-              </ol>
-              <p className="credit" style={{ marginTop: 16, border: 0, padding: 0 }}>
-                The workshop: 6 sessions, 11 hours live online, 10 people at most. Weekly, biweekly or as an intensive.{" "}
-                <More href="/contact">Ask about the workshop</More>
-              </p>
-            </TextSlide>
-          );
-        }
-        const doc = bySlug.get(VISUALS[sv.label] ?? "");
-        const figs = sv.label === "Websites & Apps"
-          ? [doc ? <PieceFig key="mmd" doc={doc} /> : null,
-             ...APPS.map((a) => <Fig key={a.name} ratio={a.w / a.h} src={a.src} alt={`${a.name}, a Savage Impulse app`} tag={a.name} />)]
-          : doc ? <PieceFig doc={doc} /> : null;
-        return (
-          <Piece key={sv.label} id={id(sv.label)} chapter={id(sv.label)} chapterName={sv.label} title={sv.label} head={head} figs={figs}>
-            <p className="lead">{sentences(sv.description)[0]}</p>
-            <p>{sentences(sv.description).slice(1).join(" ")} {sv.benefit}</p>
-            <div className="links">
-              {refsOf(sv).map((r) => <More key={r.href} href={r.href}>{r.label}</More>)}
+      <header>
+        <span className="m hot">Services</span>
+        <h1>Independent projects</h1>
+        <p>Alongside my work as an AI production and creative lead at Optix (Publicis Groupe), I take on a small number of independent projects. Five things I do, one person, no handoffs.</p>
+      </header>
+      <ol className="of-svc">
+        {services.map((sv, i) => (
+          <li key={sv.label} id={id(sv.label)}>
+            <span className="m">{pad(i + 1)}</span>
+            <h2>{sv.label}</h2>
+            <div className="body">
+              <p>{sv.description}</p>
+              <p>{sv.benefit}</p>
+              {sv.label.startsWith("AI Consultation") ? (
+                <ol className="ws">
+                  {WORKSHOP.map(([t, h], k) => <li key={t}><span className="m">{pad(k + 1)}</span><span>{t}</span><span className="m">{h}</span></li>)}
+                </ol>
+              ) : null}
+              <div className="refs">
+                {sv.references.filter((r) => live(r.href)).map((r) =>
+                  r.href.startsWith("http") ? <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer">{r.label}</a> : <Link key={r.href} href={r.href} prefetch={false}>{r.label}</Link>,
+                )}
+              </div>
             </div>
-          </Piece>
-        );
-      })}
-      <TextSlide chapter="how" chapterName="How I work" title="How I work"
-        head={<Head client="How I Work" project="Four Steps" desc="one person, no handoffs" />}>
-        <div className="split3" style={{ ["--n" as string]: 4 }}>
-          {steps.map((st) => (
-            <div key={st.number}><span className="no">{st.number}</span><h3>{st.title}</h3><p>{st.description}</p></div>
-          ))}
-        </div>
-      </TextSlide>
-      <EndSlide light="Let's build" bold="something" />
-    </DeckRoot>
+          </li>
+        ))}
+      </ol>
+      <div className="of-steps">
+        {steps.map((st) => <div key={st.number}><span className="m hot">{st.number}</span><b>{st.title}</b><p>{st.description}</p></div>)}
+      </div>
+      <div className="of-cta">
+        <p>Tell me what you&apos;re making.</p>
+        <Link className="of-btn" href="/contact" prefetch={false}>Let&apos;s talk</Link>
+      </div>
+    </section>
   );
 }

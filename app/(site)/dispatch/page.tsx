@@ -3,14 +3,12 @@ export const revalidate = 300;
 import type { Metadata } from "next";
 import { FEED, OG_BASE, TWITTER_BASE } from "@/lib/meta-base";
 import JsonLd from "@/components/json-ld";
-import DeckRoot from "@/components/deck/deck-root";
-import { More, TitleSlide } from "@/components/deck/parts";
-import { Filter } from "@/components/deck/archive";
-import { DispatchCard } from "@/components/deck/dispatch-card";
+import WritingList from "@/components/oneframe/writing-list";
+import { dispatchHref } from "@/lib/dispatch-link";
+import { sourceSerif } from "@/lib/fonts";
+import { stripEmDashes } from "@/lib/seo-text";
 import { getAllBlogPosts } from "@/lib/payload/queries";
 import { SITE_URL } from "@/lib/constants";
-import { DISPATCH_CATEGORIES } from "@/lib/categories";
-import { pad } from "@/lib/deck";
 
 export const metadata: Metadata = {
   title: "Dispatch",
@@ -60,33 +58,21 @@ export default async function DispatchPage() {
     },
   };
 
-  const years = [...new Set(posts.map((p) => (p.date ?? "").slice(0, 4)).filter(Boolean))].sort().reverse();
-  const first = years[years.length - 1];
-  const order = new Map(posts.map((p, i) => [p.id, i]));
+  const month = (d: string) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "Asia/Dubai" }).toUpperCase();
+  const list = posts.map((p) => {
+    const { href, external } = dispatchHref(p);
+    return { key: String(p.id), href, external, date: p.date ? month(p.date) : "", title: stripEmDashes(p.title), excerpt: stripEmDashes(p.excerpt ?? "") };
+  });
 
   return (
-    <DeckRoot mode="doc">
+    <section className="of-writing" aria-labelledby="w-h">
       <JsonLd data={collectionJsonLd} />
-      <TitleSlide short kicker="Writing" light="The" bold="Dispatches" sub="notes from inside production" count={`${posts.length} dispatches${first ? ` since ${first}` : ""}`}>
-        <p className="follow"><More href="/feed.xml" external>Follow by RSS</More></p>
-      </TitleSlide>
-      <div className="wrap">
-        <Filter total={posts.length} options={DISPATCH_CATEGORIES.map((c) => ({ value: c, count: posts.filter((p) => p.categories?.includes(c)).length }))} />
-        {years.map((y) => {
-          const inYear = posts.filter((p) => p.date?.startsWith(y));
-          return (
-            <section key={y} className="yr" data-group>
-              <header>
-                <h2>{y}</h2>
-                <span className="count">{pad(inYear.length)} {inYear.length === 1 ? "dispatch" : "dispatches"}</span>
-              </header>
-              <ol className="dgrid">
-                {inYear.map((p) => <DispatchCard key={p.id} post={p} eager={(order.get(p.id) ?? 0) < 6} />)}
-              </ol>
-            </section>
-          );
-        })}
+      <h1 id="w-h" className="sr">Writing: notes on AI production</h1>
+      <WritingList posts={list} serif={sourceSerif.className} />
+      <div className="foot">
+        <span>Notes on AI production, from inside it.</span>
+        <span><a href="/feed.xml">Follow by RSS</a></span>
       </div>
-    </DeckRoot>
+    </section>
   );
 }
