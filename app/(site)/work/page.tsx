@@ -12,11 +12,11 @@ import { SITE_URL } from "@/lib/constants";
 const DESCRIPTION = "The full archive: twenty years of AI production, brand films, documentaries and web builds by Omar Kamel, for clients across Cairo, Italy and the Gulf.";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "AI Video and Film Production Work",
   description: DESCRIPTION,
   alternates: { types: FEED, canonical: "/work" },
-  openGraph: { ...OG_BASE, title: "Work: Omar Kamel", description: DESCRIPTION, url: "/work", type: "website" },
-  twitter: { ...TWITTER_BASE, card: "summary_large_image", title: "Work: Omar Kamel", description: DESCRIPTION },
+  openGraph: { ...OG_BASE, title: "AI Video and Film Production Work: Omar Kamel", description: DESCRIPTION, url: "/work", type: "website" },
+  twitter: { ...TWITTER_BASE, card: "summary_large_image", title: "AI Video and Film Production Work: Omar Kamel", description: DESCRIPTION },
 };
 
 export default async function WorkPage() {

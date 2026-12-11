@@ -18,10 +18,10 @@ import { SITE_URL } from "@/lib/constants";
 import { PERSON_REF, personJsonLd as personNode } from "@/lib/person";
 
 const DESCRIPTION =
-  "AI Creative & Production Lead with 20+ years across Cairo, Italy, and Dubai. Specializing in AI video/image generation, creative production, and digital content.";
+  "AI creative and production lead in Dubai. AI video, film and brand work for e&, GMC and Saudia Airlines. 20+ years across Cairo, Italy and the Gulf.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Omar Kamel: AI Creative & Production Lead" },
+  title: { absolute: "Omar Kamel: AI Creative & Production Lead, Dubai" },
   description: DESCRIPTION,
   alternates: {
     types: FEED,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     ...OG_BASE,
-    title: "Omar Kamel: AI Creative & Production Lead",
+    title: "Omar Kamel: AI Creative & Production Lead, Dubai",
     description: DESCRIPTION,
     url: "/",
     type: "website",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     ...TWITTER_BASE,
     card: "summary_large_image",
-    title: "Omar Kamel: AI Creative & Production Lead",
+    title: "Omar Kamel: AI Creative & Production Lead, Dubai",
     description: DESCRIPTION,
   },
 };
@@ -85,7 +85,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={personJsonLd} />
       <JsonLd data={websiteJsonLd} />
-      <h1 className="sr">Omar Kamel, AI creative and production lead</h1>
+      <h1 className="sr">Omar Kamel, AI creative and production lead in Dubai</h1>
       {now ? (
         <p className="of-now">
           <span><b><i className="live" aria-hidden="true" />Now</b> {now.line}</span>

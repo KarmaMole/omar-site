@@ -21,7 +21,7 @@ export async function GET() {
 ${line("Home", SITE_URL, "one full-screen still at a time from the selected work, and the Transmissions channel")}
 ${line("Work", `${SITE_URL}/work`, `the full archive, ${work.length} pieces`)}
 ${line("Studio", `${SITE_URL}/studio`, `personal work: music, films, experiments, ${projects.length} pieces`)}
-${line("Dispatches", `${SITE_URL}/dispatch`, "writing on AI production and the industry")}
+${line("Writing", `${SITE_URL}/dispatch`, "writing on AI production and the industry")}
 ${line("Transmissions", `${SITE_URL}/transmissions`, "6DOF Reviews, Human Impact and Savage Impulse: what Omar builds and runs on his own time")}
 ${line("About", `${SITE_URL}/about`)}
 ${line("Services", `${SITE_URL}/services`, "AI video and motion, AI training for teams, websites and apps, production and film, branding and design")}
@@ -35,7 +35,7 @@ ${newest.map((w) => line(w.client && !w.title.startsWith(clientLabel(w.client)) 
 
 ${projects.map((p) => line(p.title, `${SITE_URL}/studio/${p.slug}`, first(p.description))).join("\n")}
 
-## Dispatches
+## Writing
 
 ${posts.map((p) => line(p.title, p.isExternal && p.publicationUrl ? p.publicationUrl : `${SITE_URL}/dispatch/${p.slug}`, [p.date?.slice(0, 10), p.excerpt ? stripEmDashes(p.excerpt) : ""].filter(Boolean).join(", "))).join("\n")}
 

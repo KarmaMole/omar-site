@@ -9,6 +9,7 @@ const NAV = [
   { href: "/work", label: "All work" },
   { href: "/dispatch", label: "Writing" },
   { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
 ];
 
 const SAND = new Set(["/work", "/studio"]);
@@ -18,7 +19,7 @@ function isCurrent(path: string, href: string) {
   return path === href || path.startsWith(`${href}/`);
 }
 
-/** Name top left, four links top right; a full-screen sheet on phones. The archive is the one sand page. */
+/** Name top left, five links top right; a full-screen sheet on phones. The archive is the one sand page. */
 export default function Chrome() {
   const path = usePathname() || "/";
   const [open, setOpen] = useState(false);
@@ -96,7 +97,6 @@ export default function Chrome() {
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} prefetch={false} aria-current={isCurrent(path, n.href) ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
           ))}
-          <Link href="/services" prefetch={false} aria-current={path === "/services" ? "page" : undefined} onClick={() => setOpen(false)}>Services</Link>
           <Link href="/contact" prefetch={false} aria-current={path === "/contact" ? "page" : undefined} onClick={() => setOpen(false)} style={{ color: "var(--accent)" }}>Let&apos;s talk</Link>
         </nav>
         <div className="foot">

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s: Omar Kamel",
   },
   description:
-    "AI Creative & Production Lead with 20+ years across Cairo, Italy, and Dubai. Specializing in AI video/image generation, creative production, and digital content.",
+    "AI creative and production lead in Dubai. AI video, film and brand work for e&, GMC and Saudia Airlines. 20+ years across Cairo, Italy and the Gulf.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",

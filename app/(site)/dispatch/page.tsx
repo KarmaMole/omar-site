@@ -12,7 +12,7 @@ import { getAllBlogPosts } from "@/lib/payload/queries";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Dispatch",
+  title: "Writing",
   description:
     "Articles on AI production, creative workflows, and industry insights by Omar Kamel.",
   alternates: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     ...OG_BASE,
-    title: "Dispatch: Omar Kamel",
+    title: "Writing: Omar Kamel",
     description: "Articles on AI production, creative workflows, and industry insights by Omar Kamel.",
     url: "/dispatch",
     type: "website",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     ...TWITTER_BASE,
     card: "summary_large_image",
-    title: "Dispatch: Omar Kamel",
+    title: "Writing: Omar Kamel",
     description: "Articles on AI production, creative workflows, and industry insights by Omar Kamel.",
   },
 };
@@ -42,7 +42,7 @@ export default async function DispatchPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Dispatch: Omar Kamel",
+    name: "Writing: Omar Kamel",
     description:
       "Articles on AI production, creative workflows, and industry insights by Omar Kamel.",
     url: `${SITE_URL}/dispatch`,
