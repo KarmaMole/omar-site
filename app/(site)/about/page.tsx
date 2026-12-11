@@ -108,7 +108,7 @@ export default async function AboutPage() {
         ) : null}
         <section aria-labelledby="next-h">
           <h2 id="next-h">Elsewhere</h2>
-          <p className="names"><Link className="ul" href="/services" prefetch={false}>Services</Link> &nbsp; <Link className="ul" href="/transmissions" prefetch={false}>Transmissions</Link> &nbsp; <Link className="ul" href="/play" prefetch={false}>The CV, behind /play</Link></p>
+          <p className="names"><Link className="ul" href="/services" prefetch={false}>Services</Link> &nbsp; <Link className="ul" href="/transmissions" prefetch={false}>Transmissions</Link> &nbsp; <Link className="ul" href="/play" prefetch={false}>Play for the CV</Link></p>
         </section>
       </div>
     </>

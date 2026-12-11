@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Piece } from "@/lib/oneframe";
 
@@ -15,6 +16,11 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
   const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
   const idx = useRef<HTMLDivElement>(null);
   const touch = useRef<number | null>(null);
+  const router = useRouter();
+  /* relaxed auto-advance: a new frame every 9s; held while the visitor is on the line of titles,
+     and stopped for good once they pick, swipe or key through themselves */
+  const [held, setHeld] = useState(false);
+  const [manual, setManual] = useState(false);
   /* the work, then one more channel: Transmissions */
   const work = pieces.length;
   const n = work + (channels.length ? 1 : 0);
@@ -32,11 +38,25 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
   }, [n]);
 
   useEffect(() => {
+    if (manual || held || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => { if (!document.hidden) go(i + 1); }, 9000);
+    return () => clearTimeout(t);
+  }, [i, held, manual, go]);
+
+  /* picking the Transmissions channel: a beat of static, then straight to the page */
+  const tune = () => {
+    setManual(true);
+    go(work);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) router.push("/transmissions");
+    else setTimeout(() => router.push("/transmissions"), 750);
+  };
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
-      if (e.key === "ArrowRight") go(i + 1);
-      else if (e.key === "ArrowLeft") go(i - 1);
+      if (e.key === "ArrowRight") { setManual(true); go(i + 1); }
+      else if (e.key === "ArrowLeft") { setManual(true); go(i - 1); }
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
@@ -60,7 +80,7 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
         if (touch.current == null) return;
         const dx = e.changedTouches[0].clientX - touch.current;
         touch.current = null;
-        if (Math.abs(dx) > 48) go(i + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 48) { setManual(true); go(i + (dx < 0 ? 1 : -1)); }
       }}
     >
       <div className="stage">
@@ -91,14 +111,14 @@ export default function HomeFrame({ pieces, channels = [] }: { pieces: Piece[]; 
           </p>
         </div>
       )}
-      <div className="idx" ref={idx} role="group" aria-label="Choose a piece">
+      <div className="idx" ref={idx} role="group" aria-label="Choose a piece" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
         {pieces.map((p, k) => (
-          <button key={p.key} type="button" data-k={k} aria-current={k === i ? "true" : undefined} onClick={() => go(k)}>{p.short}</button>
+          <button key={p.key} type="button" data-k={k} aria-current={k === i ? "true" : undefined} onClick={() => { setManual(true); go(k); }}>{p.short}</button>
         ))}
         {channels.length ? (
           <>
             <span className="sep" aria-hidden="true" />
-            <button type="button" className="tx" data-k={work} aria-current={tuned ? "true" : undefined} onClick={() => go(work)}><i className="live" aria-hidden="true" />Transmissions</button>
+            <button type="button" className="tx" data-k={work} aria-current={tuned ? "true" : undefined} onClick={tune}><i className="live" aria-hidden="true" />Transmissions</button>
           </>
         ) : null}
       </div>
